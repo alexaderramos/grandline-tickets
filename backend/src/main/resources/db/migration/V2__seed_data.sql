@@ -3,17 +3,17 @@
 
 -- Usuario Admin (PM)
 INSERT INTO users (email, name, password_hash, role, active) VALUES
-('admin@grandline.pe', 'Carlos Admin', '$2a$10$N9qo8uLOickgx2ZMRZoMy.MqrqF7gDpVqh5v8g7Y8AhvLvQS0Cm8e', 'ADMIN', true);
+('admin@grandline.pe', 'Carlos Admin', '$2a$10$jNx3FzgTdLLgRSUMrCQ/gufcm4fn0b09cnC58yLO6ivyIPX4jWyJC', 'ADMIN', true);
 
 -- Desarrolladores
 INSERT INTO users (email, name, password_hash, role, active) VALUES
-('dev1@grandline.pe', 'María Developer', '$2a$10$N9qo8uLOickgx2ZMRZoMy.MqrqF7gDpVqh5v8g7Y8AhvLvQS0Cm8e', 'DEV', true),
-('dev2@grandline.pe', 'Juan Developer', '$2a$10$N9qo8uLOickgx2ZMRZoMy.MqrqF7gDpVqh5v8g7Y8AhvLvQS0Cm8e', 'DEV', true);
+('dev1@grandline.pe', 'María Developer', '$2a$10$jNx3FzgTdLLgRSUMrCQ/gufcm4fn0b09cnC58yLO6ivyIPX4jWyJC', 'DEV', true),
+('dev2@grandline.pe', 'Juan Developer', '$2a$10$jNx3FzgTdLLgRSUMrCQ/gufcm4fn0b09cnC58yLO6ivyIPX4jWyJC', 'DEV', true);
 
 -- Clientes
 INSERT INTO users (email, name, password_hash, role, active) VALUES
-('cliente1@empresa.com', 'Pedro Cliente', '$2a$10$N9qo8uLOickgx2ZMRZoMy.MqrqF7gDpVqh5v8g7Y8AhvLvQS0Cm8e', 'CLIENT', true),
-('cliente2@negocio.com', 'Ana Cliente', '$2a$10$N9qo8uLOickgx2ZMRZoMy.MqrqF7gDpVqh5v8g7Y8AhvLvQS0Cm8e', 'CLIENT', true);
+('cliente1@empresa.com', 'Pedro Cliente', '$2a$10$jNx3FzgTdLLgRSUMrCQ/gufcm4fn0b09cnC58yLO6ivyIPX4jWyJC', 'CLIENT', true),
+('cliente2@negocio.com', 'Ana Cliente', '$2a$10$jNx3FzgTdLLgRSUMrCQ/gufcm4fn0b09cnC58yLO6ivyIPX4jWyJC', 'CLIENT', true);
 
 -- Proyectos
 INSERT INTO projects (name, client_code, description, active, client_owner_id) VALUES
