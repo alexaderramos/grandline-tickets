@@ -42,4 +42,7 @@ public class TicketResponse {
     private LocalDateTime closedAt;
     
     private int commentCount;
+    
+    // Last status change comment (useful for QA_RETURNED feedback)
+    private String lastStatusComment;
 }

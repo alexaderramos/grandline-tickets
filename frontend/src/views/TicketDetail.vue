@@ -86,6 +86,13 @@ async function handleReject() {
 async function updateStatus(newStatus, comment = '') {
   await ticketStore.updateStatus(ticket.value.id, newStatus, comment)
 }
+
+function handleQaReturn() {
+  const feedback = window.prompt('Feedback:')
+  if (feedback !== null) {
+    updateStatus('QA_RETURNED', feedback || 'Requiere ajustes')
+  }
+}
 </script>
 
 <template>
@@ -180,6 +187,20 @@ async function updateStatus(newStatus, comment = '') {
         </p>
       </div>
 
+      <!-- QA Returned Feedback -->
+      <div 
+        v-if="ticket.status === 'QA_RETURNED' && ticket.lastStatusComment"
+        class="card border-l-4 border-orange-500"
+      >
+        <div class="flex items-start gap-3">
+          <AlertTriangle class="w-5 h-5 text-orange-400 flex-shrink-0 mt-0.5" />
+          <div>
+            <h2 class="text-lg font-semibold text-orange-400 mb-2">Feedback del Cliente</h2>
+            <p class="text-dark-300 whitespace-pre-wrap">{{ ticket.lastStatusComment }}</p>
+          </div>
+        </div>
+      </div>
+
       <!-- Actions -->
       <div class="card">
         <h2 class="text-lg font-semibold text-white mb-4">Acciones</h2>
@@ -235,7 +256,7 @@ async function updateStatus(newStatus, comment = '') {
               Aprobar Solución
             </button>
             <button 
-              @click="updateStatus('QA_RETURNED', prompt('Feedback:') || 'Requiere ajustes')"
+              @click="handleQaReturn"
               class="btn-danger flex items-center gap-2"
             >
               <XCircle class="w-5 h-5" />

@@ -84,6 +84,9 @@ export const useTicketStore = defineStore('tickets', () => {
       if (index !== -1) {
         tickets.value[index] = response.data
       }
+      if (currentTicket.value?.id === ticketId) {
+        currentTicket.value = response.data
+      }
       return response.data
     } catch (err) {
       error.value = err.response?.data?.message || 'Error al asignar ticket'
@@ -105,6 +108,9 @@ export const useTicketStore = defineStore('tickets', () => {
       if (index !== -1) {
         tickets.value[index] = response.data
       }
+      if (currentTicket.value?.id === ticketId) {
+        currentTicket.value = response.data
+      }
       return response.data
     } catch (err) {
       error.value = err.response?.data?.message || 'Error al cotizar'
@@ -123,6 +129,9 @@ export const useTicketStore = defineStore('tickets', () => {
       if (index !== -1) {
         tickets.value[index] = response.data
       }
+      if (currentTicket.value?.id === ticketId) {
+        currentTicket.value = response.data
+      }
       return response.data
     } catch (err) {
       error.value = err.response?.data?.message || 'Error al aprobar'
@@ -140,6 +149,9 @@ export const useTicketStore = defineStore('tickets', () => {
       const index = tickets.value.findIndex(t => t.id === ticketId)
       if (index !== -1) {
         tickets.value[index] = response.data
+      }
+      if (currentTicket.value?.id === ticketId) {
+        currentTicket.value = response.data
       }
       return response.data
     } catch (err) {

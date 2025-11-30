@@ -284,6 +284,12 @@ public class TicketService {
     }
 
     public TicketResponse toResponse(Ticket ticket) {
+        // Obtener el último comentario del historial
+        String lastComment = historyRepository
+                .findTopByTicketIdOrderByChangedAtDesc(ticket.getId())
+                .map(TicketHistory::getComment)
+                .orElse(null);
+        
         return TicketResponse.builder()
                 .id(ticket.getId())
                 .title(ticket.getTitle())
@@ -307,6 +313,7 @@ public class TicketService {
                 .resolvedAt(ticket.getResolvedAt())
                 .closedAt(ticket.getClosedAt())
                 .commentCount(ticket.getComments() != null ? ticket.getComments().size() : 0)
+                .lastStatusComment(lastComment)
                 .build();
     }
 }
